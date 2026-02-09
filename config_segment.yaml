@@ -1,0 +1,58 @@
+# 模型配置
+model:
+  config_path: weights\yolo11s-seg.yaml                 #软件写入模型大小（小：weights\yolo11n-seg.yaml        中：weights\yolo11s-seg.yaml（默认）     大：weights\yolo11m-seg.yaml）
+  pretrained_weights: weights\yolo11s-seg.pt            #软件写入预训练模型大小（小：weights\yolo11n-seg.pt        中：weights\yolo11s-seg.pt(默认)     大：weights\yolo11m-seg.pt）
+  task: segment
+
+# 数据集配置
+dataset:
+  # 图像路径/标签路径
+  train_images: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\images\train        #软件写入训练集图像路径
+  train_labels: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\labels\train        #软件写入训练集标注数据存放路径
+  val_images: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\images\val            #软件写入验证集图像路径
+  val_labels: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\labels\val            #软件写入验证集标注数据存放路径
+  test_images: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\images\test          #软件写入测试集图像路径
+  test_labels: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\datasets\labels\test          #软件写入测试集标注数据存放路径
+  nc: 2   # 软件写入类别数量
+  names:  # 软件写入具体类别名称
+    - M01  # 第一个类别
+    - TP01 # 第二个类别 
+
+  # 训练参数配置
+training:
+  imgsz: 640       #软件写入图像分辨率大小          
+  epochs: 500     #软件写入训练轮数
+  batch: 4
+  single_cls: False  
+  close_mosaic: 10
+  optimizer: AdamW
+  amp: True
+  cache: False
+  lr0: 0.001        # 软件写入学习率
+  lrf: 0.01         
+  momentum: 0.937   
+  weight_decay: 0.0005  
+  warmup_epochs: 3.0    
+  warmup_bias_lr: 0.1   
+
+# 硬件配置
+hardware:
+  device: 0
+  workers: 0         #软件写入模型训练的线程数量
+
+# 输出配置
+output:
+  project: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\output\segment           #软件写入训练的输出路径
+  name: exp
+  resume: False
+  resume_path:
+
+#onnx输出路径及名称
+onnx_save_path: E:\WT\AI_Train_InstanceSeg\InstanceSeg_Project\weights          #软件写入onnx模型的输出路径
+onnx_name: wt_InstanceSeg                                                       #软件写入模型名称
+
+
+#软件写入是否对训练集/验证集/测试集推理，1推理，0不推理
+train_inference: 1
+val_inference: 1
+test_inference: 1
